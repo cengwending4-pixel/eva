@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>跳轉中...</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <style>
+    body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Microsoft JhengHei",sans-serif;
+      display:flex;min-height:100vh;align-items:center;justify-content:center;background:#f6f7fb;color:#111;}
+    .card{max-width:520px;width:92%;background:#fff;border-radius:16px;padding:20px 18px;
+      box-shadow:0 12px 30px rgba(0,0,0,.08);}
+    .btn{display:block;text-align:center;margin-top:14px;padding:14px 16px;border-radius:12px;
+      background:#111;color:#fff;text-decoration:none;font-weight:700;}
+    .muted{opacity:.7;font-size:14px;line-height:1.5}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2 style="margin:0 0 8px;">正在為你分流到 LINE…</h2>
+    <div class="muted">如果沒有自動跳轉，請點下面按鈕。</div>
+
+    <a id="fallback" class="btn" href="#" rel="noopener">點我前往 LINE</a>
+  </div>
+
+  <script>
+    // 你的 3 個 LINE 連結
+    const urls = [
+      "https://line.me/ti/p/ZDG_D-Ar8h",
+      "https://line.me/ti/p/xDgYEYnapk",
+      "https://line.me/ti/p/casKJjZMg7"
+    ];
+
+    // Round-robin：用 localStorage 記錄上次索引，確保平均輪替
+    const key = "line_rotator_rr_v1";
+    let idx = parseInt(localStorage.getItem(key) || "0", 10);
+    if (Number.isNaN(idx) || idx < 0) idx = 0;
+
+    const target = urls[idx % urls.length];
+    localStorage.setItem(key, String((idx + 1) % urls.length));
+
+    // 後備按鈕
+    document.getElementById("fallback").href = target;
+
+    // 0.6 秒後跳轉（你也可以改成 2 秒）
+    setTimeout(() => {
+      window.location.replace(target);
+    }, 600);
+  </script>
+</body>
+</html>
